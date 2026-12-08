@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#11152b">
+  <meta name="description" content="تونل من؛ بازی سه‌بعدی تعقیب و گریز گربه و موش">
+  <title>تونل من | تعقیب و گریز</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="theme-galaxy">
+    <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+    <header class="topbar">
+      <button id="homeBtn" class="brand" aria-label="بازگشت به خانه"><span class="brand-mark">ش</span><span>تونل من</span></button>
+      <div class="top-actions"><button id="soundBtn" class="icon-btn" aria-label="صدا">♫</button><button id="helpBtn" class="icon-btn" aria-label="راهنما">؟</button></div>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="hero">
+          <div class="eyebrow"><span class="pulse"></span> دنیای پرماجرای تعقیب و گریز</div>
+          <h1>تونل من</h1>
+          <p class="hero-copy">در هزارتوی اسرارآمیز، این بار چه کسی برنده می‌شود؟</p>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-cat">🐱</div><div class="hero-mouse">🐭</div>
+            <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+          </div>
+          <div class="home-actions">
+            <button class="choice-card mouse-choice" data-role="mouse"><span class="choice-icon">🐭</span><span><b>موش</b><small>نقش موش؛ فرار کن!</small></span><span class="arrow">←</span></button>
+            <button class="choice-card cat-choice" data-role="cat"><span class="choice-icon">🐱</span><span><b>گربه</b><small>نقش گربه؛ شکار کن!</small></span><span class="arrow">←</span></button>
+          </div>
+          <button id="scoresHome" class="score-link"><span>★</span> امتیازات من</button>
+        </div>
+        <div class="home-foot">یک هزارتو، دو رقیب، فقط یک برنده!</div>
+      </section>
+
+      <section id="setupScreen" class="screen">
+        <div class="section-head"><button class="back-btn" data-back="homeScreen">→</button><div><span class="eyebrow">آماده‌ی ماجراجویی؟</span><h2>تنظیم مسابقه</h2></div></div>
+        <div class="role-banner" id="roleBanner"></div>
+        <div class="mode-grid">
+          <button class="mode-card selected" data-mode="ai"><span class="mode-icon">🤖</span><b>تک‌نفره</b><small>رقابت با هوش مصنوعی</small></button>
+          <button class="mode-card" data-mode="local"><span class="mode-icon">👥</span><b>دونفره</b><small>دو بازیکن روی یک گوشی</small></button>
+        </div>
+        <div class="character-tabs" role="tablist" aria-label="انتخاب گروه شخصیت">
+          <button class="character-tab active" type="button" data-character-tab="cat" role="tab" aria-selected="true">🐱 بخش گربه‌ها</button>
+          <button class="character-tab" type="button" data-character-tab="mouse" role="tab" aria-selected="false">🐭 بخش موش‌ها</button>
+        </div>
+        <div class="selection-columns">
+          <div class="select-panel character-panel active" id="catPanel" role="tabpanel"><div class="panel-title"><span>🐱</span><div><b>بخش گربه‌ها</b><small>یکی از ۱۲ گربه را انتخاب کن</small></div></div><div id="catChoices" class="character-grid"></div></div>
+          <div class="select-panel character-panel" id="mousePanel" role="tabpanel" hidden><div class="panel-title"><span>🐭</span><div><b>بخش موش‌ها</b><small>یکی از ۱۲ موش را انتخاب کن</small></div></div><div id="mouseChoices" class="character-grid"></div></div>
+        </div>
+        <button id="startGame" class="primary-btn">شروع مسابقه <span>←</span></button>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen">
+        <div class="game-hud">
+          <div class="hud-pill"><small>زمان باقی‌مانده</small><b id="timer">۱۰:۰۰</b></div>
+          <div class="hud-center"><b id="roundLabel">مسابقه‌ی هزارتو</b><small id="statusLabel">گربه دنبال موش است!</small></div>
+          <button id="pauseBtn" class="hud-pill pause-btn">Ⅱ <span>مکث</span></button>
+        </div>
+        <div id="gameViewport"><div id="loadingGame">در حال ساخت هزارتو…</div></div>
+        <div class="game-bottom">
+          <div class="score-mini"><span>🐱</span><b id="catScore">۰</b><small>گربه</small></div>
+          <div class="maze-hint" id="mazeHint">راه خروج را پیدا کن</div>
+          <div class="score-mini"><span>🐭</span><b id="mouseScore">۰</b><small>موش</small></div>
+        </div>
+        <div id="controlsLayer" class="controls-layer">
+          <div id="leftPad" class="dpad hidden" aria-label="کنترل بازیکن اول">
+            <button data-dir="up" class="up">↑</button><button data-dir="left" class="left">←</button><button data-dir="down" class="down">↓</button><button data-dir="right" class="right">→</button>
+          </div>
+          <div id="rightPad" class="dpad" aria-label="کنترل بازیکن">
+            <button data-dir="up" class="up">↑</button><button data-dir="left" class="left">←</button><button data-dir="down" class="down">↓</button><button data-dir="right" class="right">→</button>
+          </div>
+        </div>
+        <div id="pauseOverlay" class="overlay hidden"><div class="dialog"><h2>مسابقه متوقف شد</h2><p>هر وقت آماده‌ای ادامه بده.</p><button id="resumeBtn" class="primary-btn">ادامه بازی</button><button id="restartBtn" class="ghost-btn">شروع دوباره</button><button class="ghost-btn" data-back="homeScreen">خروج به خانه</button></div></div>
+        <div id="resultOverlay" class="overlay hidden"><div class="dialog result-dialog"><div id="resultEmoji" class="result-emoji">🏆</div><h2 id="resultTitle">پایان مسابقه</h2><p id="resultText"></p><div class="result-points" id="resultPoints"></div><button id="againBtn" class="primary-btn">مسابقه‌ی دوباره</button><button class="ghost-btn" data-back="homeScreen">بازگشت به خانه</button></div></div>
+      </section>
+
+      <section id="scoresScreen" class="screen">
+        <div class="section-head"><button class="back-btn" data-back="homeScreen">→</button><div><span class="eyebrow">رکوردهای ماندگار</span><h2>امتیازات</h2></div></div>
+        <p class="muted">ظاهر بازی را با حال‌وهوای دلخواهت تغییر بده.</p>
+        <h3 class="subheading">انتخاب تم رنگی</h3>
+        <div class="theme-grid">
+          <button class="theme-choice active" data-theme="galaxy"><i class="swatches"><em></em><em></em><em></em></i><b>کهکشانی</b></button>
+          <button class="theme-choice" data-theme="ocean"><i class="swatches"><em></em><em></em><em></em></i><b>اقیانوسی</b></button>
+          <button class="theme-choice" data-theme="sunset"><i class="swatches"><em></em><em></em><em></em></i><b>غروب</b></button>
+          <button class="theme-choice" data-theme="gold"><i class="swatches"><em></em><em></em><em></em></i><b>طلایی</b></button>
+          <button class="theme-choice" data-theme="forest"><i class="swatches"><em></em><em></em><em></em></i><b>جنگلی</b></button>
+          <button class="theme-choice" data-theme="ice"><i class="swatches"><em></em><em></em><em></em></i><b>یخی</b></button>
+          <button class="theme-choice" data-theme="purple"><i class="swatches"><em></em><em></em><em></em></i><b>بنفش</b></button>
+          <button class="theme-choice" data-theme="fire"><i class="swatches"><em></em><em></em><em></em></i><b>آتشی</b></button>
+        </div>
+        <div class="scoreboard">
+          <div class="scoreboard-head"><div><span class="eyebrow">آمار کلی</span><h3>جدول امتیازات</h3></div><span class="trophy">🏆</span></div>
+          <div class="totals"><div><small>امتیاز گربه‌ها</small><b id="totalCat">۰</b></div><div><small>امتیاز موش‌ها</small><b id="totalMouse">۰</b></div><div><small>مسابقه‌ها</small><b id="totalGames">۰</b></div></div>
+          <div id="scoreHistory" class="score-history"><div class="empty-state">هنوز مسابقه‌ای ثبت نشده؛ اولین بازی را شروع کن!</div></div>
+          <button id="resetScores" class="text-btn">پاک کردن رکوردها</button>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast"></div>
+    <div id="helpModal" class="overlay hidden"><div class="dialog"><button id="closeHelp" class="close-dialog">×</button><h2>راهنمای بازی</h2><p>گربه باید موش را بگیرد و موش باید پیش از پایان ۱۰ دقیقه به یکی از خروجی‌های هزارتو برسد.</p><p>در حالت تک‌نفره، جهت حرکت را با دکمه‌های سمت راست کنترل کن. در حالت دونفره، بازیکن اول از کلیدهای WASD یا پد سمت چپ و بازیکن دوم از پد سمت راست استفاده می‌کند.</p><p>گرفتن موش: ۱۰ امتیاز برای گربه و ۱۵ امتیاز منفی برای موش. فرار موش: ۱۰ امتیاز برای موش و ۱۵ امتیاز منفی برای گربه.</p></div></div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

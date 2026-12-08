@@ -1,1 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>شرخرمن | بازی هزارتو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
+:root{--bg:#090d1c;--panel:#151c33;--purple:#9b7cff;--cyan:#4de4e8;--gold:#ffd36b;--muted:#aab4d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#22204b,#090d1c 60%);color:#fff;font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;cursor:pointer;font-weight:800}
+.wrap{max-width:1100px;margin:auto;padding:18px}.brand{text-align:center;padding:22px 0 12px}.brand h1{font-size:clamp(2.4rem,8vw,5rem);margin:0;color:#d9ccff;text-shadow:0 0 22px #8b5cf6,0 5px 0 #49358b}.brand p{color:var(--muted);margin:5px}
+.panel{background:linear-gradient(145deg,#1b2340,#10162b);border:1px solid #ffffff20;border-radius:22px;padding:20px;box-shadow:0 18px 50px #0006}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.role{padding:24px 12px;border-radius:18px;color:white;min-height:150px;transition:.2s;box-shadow:inset 0 1px #ffffff55,0 12px 25px #0005}.role:hover{transform:translateY(-4px)}.role b{display:block;font-size:1.55rem}.role span{font-size:3rem;display:block}.cat{background:linear-gradient(135deg,#a84b28,#ed9b3c)}.mouse{background:linear-gradient(135deg,#2457a9,#37a8c9)}
+h2{margin:0 0 14px}label{display:block;color:#dce3ff;margin:12px 0 5px}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff30;background:#0b1226;color:white;outline:none}input:focus{border-color:var(--cyan)}
+.primary,.secondary{padding:12px 18px;border-radius:13px;color:#0b1020;background:linear-gradient(135deg,#b7a2ff,#5ee8ed);margin-top:14px}.secondary{background:#303b61;color:white}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--muted);font-size:.9rem}.choice{background:#252f50;color:white;padding:10px 14px;border-radius:12px}.choice.active{outline:2px solid var(--cyan);background:#35446f}
+#game{position:relative;height:min(70vh,680px);min-height:440px;border-radius:20px;overflow:hidden;background:#080d19;border:1px solid #ffffff30}#view{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}.chip{background:#080d19d9;border:1px solid #ffffff30;border-radius:12px;padding:8px 12px;font-weight:700}
+#message{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#111a30ed;padding:18px 24px;border:1px solid #ffffff44;border-radius:16px;text-align:center;max-width:85%;z-index:3}
+.controls{display:flex;justify-content:space-between;align-items:end;position:absolute;bottom:12px;left:12px;right:12px;pointer-events:none}.pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,44px);gap:5px;pointer-events:auto}.pad button{border-radius:12px;background:#172446d9;color:white;border:1px solid #ffffff55;touch-action:none}.pad button:nth-child(1){grid-column:2}.pad button:nth-child(2){grid-column:1;grid-row:2}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.pad2{display:grid;grid-template-columns:repeat(2,48px);gap:5px;pointer-events:auto}.pad2 button{height:44px;border-radius:12px;background:#172446d9;color:white;border:1px solid #ffffff55;touch-action:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat{background:#0d1429;padding:12px;border-radius:14px;text-align:center}.stat strong{font-size:1.35rem;display:block;color:var(--gold)}
+@media(max-width:600px){.wrap{padding:10px}.panel{padding:14px}.grid{gap:9px}.role{min-height:130px}.stats{grid-template-columns:1fr 1fr}#game{height:68vh;min-height:420px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><h1>شرخرمن</h1><p>گربه و موش؛ رقابت در هزارتوی اسرارآمیز</p></header>
 
+<section id="home" class="panel">
+  <h2>به کدام گروه تعلق داری؟</h2>
+  <p class="muted">یک نقش انتخاب کن. در این نسخه، نام مستعار و امتیاز فقط روی همین دستگاه ذخیره می‌شود.</p>
+  <div class="grid">
+    <button class="role cat" onclick="chooseRole('cat')"><span>🐈</span><b>طلبکارم</b><small>گربه‌ی جست‌وجوگر</small></button>
+    <button class="role mouse" onclick="chooseRole('mouse')"><span>🐭</span><b>بدهکارم</b><small>موشِ دنبال خروج</small></button>
+  </div>
+  <div style="margin-top:18px"><h2>حالت بازی</h2>
+    <div class="row">
+      <button id="aiMode" class="choice active" onclick="setMode('ai')">تک‌نفره با هوش مصنوعی</button>
+      <button id="localMode" class="choice" onclick="setMode('local')">دو نفره روی یک دستگاه</button>
+    </div>
+  </div>
+  <div style="margin-top:18px"><h2>امتیازهای ذخیره‌شده روی این دستگاه</h2>
+    <div class="stats"><div class="stat">طلبکار<strong id="catScore">0</strong></div><div class="stat">بدهکار<strong id="mouseScore">0</strong></div><div class="stat">زمان مسابقه<strong>۱۰:۰۰</strong></div></div>
+  </div>
+  <p class="muted">این یک نمونه‌ی اولیه‌ی بازی است؛ اطلاعات مالی واقعی وارد نکن. امتیازها فقط امتیاز سرگرمی‌اند.</p>
+</section>
+
+<section id="setup" class="panel hidden">
+  <h2 id="setupTitle">آماده‌سازی بازیکن</h2>
+  <label for="nickname">نام مستعار (بدون نام واقعی)</label><input id="nickname" maxlength="18" placeholder="مثلاً گربه‌ی سایه">
+  <p id="roleHint" class="muted"></p>
+  <div class="row"><button class="primary" onclick="startGame()">ورود به هزارتو</button><button class="secondary" onclick="goHome()">بازگشت</button></div>
+</section>
+
+<section id="play" class="hidden">
+  <div id="game">
+    <canvas id="view"></canvas>
+    <div class="hud"><div class="chip" id="roleHud">🐈 طلبکار</div><div class="chip" id="timer">۱۰:۰۰</div><div class="chip" id="modeHud">تک‌نفره</div></div>
+    <div id="message">برای شروع آماده شو!</div>
+    <div class="controls">
+      <div class="pad" aria-label="کنترل بازیکن اول">
+        <button data-key="w">▲</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button>
+      </div>
+      <div class="pad2"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="secondary" onclick="goHome()">خروج از بازی</button><span class="muted">کامپیوتر: WASD برای بازیکن اول؛ کلیدهای جهت‌دار برای بازیکن دوم.</span></div>
+</section>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const $=id=>document.getElementById(id);
+let role='cat', mode='ai', nick='', scene,camera,renderer,clock,maze=[],player,opponent,exitPos,loopId,remaining=600,ended=false,keys={},lastTick=0;
+let scores=JSON.parse(localStorage.getItem('sharkharman_scores')||'{"cat":0,"mouse":0}');
+function updateScores(){$('catScore').textContent=scores.cat;$('mouseScore').textContent=scores.mouse}
+updateScores();
+window.chooseRole=r=>{role=r;$('home').classList.add('hidden');$('setup').classList.remove('hidden');$('setupTitle').textContent=r==='cat'?'آماده‌ی شکار در نقش گربه؟':'آماده‌ی فرار در نقش موش؟';$('roleHint').textContent=r==='cat'?'در نقش گربه، موش را پیش از پایان زمان پیدا کن.':'در نقش موش، پیش از پیدا شدن راه خروج را پیدا کن.'};
+window.setMode=m=>{mode=m;$('aiMode').classList.toggle('active',m==='ai');$('localMode').classList.toggle('active',m==='local')};
+window.goHome=()=>{cancelAnimationFrame(loopId);$('play').classList.add('hidden');$('setup').classList.add('hidden');$('home').classList.remove('hidden');updateScores();};
+window.startGame=()=>{
+ nick=$('nickname').value.trim()|| (role==='cat'?'گربه':'موش');
+ $('setup').classList.add('hidden');$('play').classList.remove('hidden');
+ $('roleHud').textContent=role==='cat'?'🐈 '+nick+' | طلبکار':'🐭 '+nick+' | بدهکار';
+ $('modeHud').textContent=mode==='ai'?'تک‌نفره با هوش مصنوعی':'دو نفره محلی';
+ $('message').textContent='حرکت کن! گربه موش را بگیرد یا موش به خروج برسد.';
+ $('message').classList.remove('hidden');
+ init3D();remaining=600;ended=false;lastTick=performance.now();clock=new THREE.Clock();animate();
+ setTimeout(()=>$('message').classList.add('hidden'),2400);
+};
+function init3D(){
+ const canvas=$('view');scene=new THREE.Scene();scene.background=new THREE.Color(0x10182c);scene.fog=new THREE.Fog(0x10182c,18,42);
+ camera=new THREE.PerspectiveCamera(65,canvas.clientWidth/canvas.clientHeight,.1,100);renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;
+ scene.add(new THREE.HemisphereLight(0xb9d7ff,0x24351e,2));
+ const sun=new THREE.DirectionalLight(0xffe6bd,2.4);sun.position.set(-8,15,7);sun.castShadow=true;scene.add(sun);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,34),new THREE.MeshStandardMaterial({color:0x263b32,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+ // Fixed, solvable maze layout: walls are placed around a winding corridor.
+ const map=[
+ "111111111111111",
+ "100000100000001",
+ "101110101111101",
+ "100010100000101",
+ "111010111110101",
+ "100010000010001",
+ "101111111010111",
+ "100000001000001",
+ "101111101111101",
+ "100000100000001",
+ "111110111110101",
+ "100000000010001",
+ "101111111011101",
+ "100000000000001",
+ "111111111111111"
+ ];
+ maze=map.map(r=>r.split('').map(Number));
+ const wallMat=new THREE.MeshStandardMaterial({color:0x347a58,roughness:.88});
+ const trimMat=new THREE.MeshStandardMaterial({color:0x7bd8a2,roughness:.6});
+ for(let z=0;z<15;z++)for(let x=0;x<15;x++)if(maze[z][x]){
+   const wall=new THREE.Mesh(new THREE.BoxGeometry(2,2.2,2),wallMat);wall.position.set((x-7)*2,1,(z-7)*2);wall.castShadow=true;wall.receiveShadow=true;scene.add(wall);
+   const cap=new THREE.Mesh(new THREE.BoxGeometry(2.02,.12,2.02),trimMat);cap.position.set((x-7)*2,2.12,(z-7)*2);scene.add(cap);
+ }
+ // decorative glowing exit
+ exitPos=new THREE.Vector3(0,0,12);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.12,12,32),new THREE.MeshStandardMaterial({color:0x53e8ff,emissive:0x087f9b,emissiveIntensity:2}));ring.position.set(exitPos.x,.9,exitPos.z);scene.add(ring);
+ const glow=new THREE.PointLight(0x35dfff,3,8);glow.position.set(0,2,12);scene.add(glow);
+ player=makeCharacter(role==='cat'?0xd96a38:0x9ca8bd,role==='cat'?'🐈':'🐭',-12,-12);
+ opponent=makeCharacter(role==='cat'?0x9ca8bd:0xd96a38,role==='cat'?'🐭':'🐈',12,12);
+};
+function makeCharacter(color,label,x,z){
+ const group=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.48,20,16),new THREE.MeshStandardMaterial({color,roughness:.55}));body.scale.set(.8,1,1.15);body.position.y=.55;body.castShadow=true;group.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),new THREE.MeshStandardMaterial({color,roughness:.5}));head.position.set(0,.95,.28);head.castShadow=true;group.add(head);
+ const earGeo=new THREE.ConeGeometry(.13,.3,12);for(const s of [-1,1]){const ear=new THREE.Mesh(earGeo,new THREE.MeshStandardMaterial({color}));ear.position.set(s*.22,1.22,.28);group.add(ear)}
+ const tag=document.createElement('canvas');tag.width=128;tag.height=64;const ctx=tag.getContext('2d');ctx.font='48px sans-serif';ctx.textAlign='center';ctx.fillText(label,64,48);
+ const tex=new THREE.CanvasTexture(tag);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));sprite.scale.set(1.1,.55,1);sprite.position.y=1.65;group.add(sprite);
+ group.position.set(x,0,z);scene.add(group);return group;
+}
+function cellAt(x,z){const cx=Math.round(x/2+7),cz=Math.round(z/2+7);return maze[cz]?.[cx]??1}
+function move(obj,dx,dz){const speed=.105;let nx=obj.position.x+dx*speed,nz=obj.position.z+dz*speed;if(!cellAt(nx,obj.position.z))obj.position.x=nx;if(!cellAt(obj.position.x,nz))obj.position.z=nz;if(dx||dz)obj.rotation.y=Math.atan2(dx,dz)}
+function aiMove(){
+ const target=role==='cat'?player:exitPos;
+ const dx=target.x-opponent.position.x,dz=target.z-opponent.position.z,len=Math.hypot(dx,dz)||1;
+ if(role==='cat')move(opponent,dx/len,dz/len);
+ else { // when player is cat, the mouse bot seeks the exit
+   const ex=exitPos.x-opponent.position.x,ez=exitPos.z-opponent.position.z,el=Math.hypot(ex,ez)||1;move(opponent,ex/el,ez/el);
+ }
+}
+function animate(){
+ loopId=requestAnimationFrame(animate);const dt=clock.getDelta();
+ if(!ended){
+   const now=performance.now();if(now-lastTick>=1000){remaining--;lastTick=now;$('timer').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;if(remaining<=0)finish(role==='mouse'?'mouse':'cat','زمان مسابقه تمام شد!')}
+   let dx=0,dz=0;if(keys.w||keys.ArrowUp)dz-=1;if(keys.s||keys.ArrowDown)dz+=1;if(keys.a||keys.ArrowLeft)dx-=1;if(keys.d||keys.ArrowRight)dx+=1;const l=Math.hypot(dx,dz)||1;
+   if(mode==='local'){move(player,dx/l, dz/l);let odx=0,odz=0;if(keys.i)odz-=1;if(keys.k)odz+=1;if(keys.j)odx-=1;if(keys.l)odx+=1;const ol=Math.hypot(odx,odz)||1;move(opponent,odx/ol,odz/ol)}
+   else {move(player,dx/l,dz/l);aiMove()}
+   if(mode==='ai'){
+     const d=player.position.distanceTo(opponent.position);
+     if(role==='cat'&&d<1.05)finish('cat','گربه موش را پیدا کرد!');
+     if(role==='mouse'&&d<1.05)finish('cat','گربه موش را پیدا کرد!');
+   } else if(player.position.distanceTo(opponent.position)<1.05)finish('cat','بازیکن گربه بازیکن موش را گرفت!');
+   const mouseObj=role==='mouse'?player:opponent;
+   if(mouseObj.position.distanceTo(exitPos)<1.4)finish('mouse','موش از هزارتو فرار کرد!');
+ }
+ const focus=player.position;camera.position.lerp(new THREE.Vector3(focus.x,focus.y+5.4,focus.z+8),.09);camera.lookAt(focus.x,focus.y+.5,focus.z);
+ renderer.render(scene,camera);
+}
+function finish(winner,msg){if(ended)return;ended=true;scores[winner]+=winner==='cat'?10:10;scores[winner==='cat'?'mouse':'cat']-=15;localStorage.setItem('sharkharman_scores',JSON.stringify(scores));$('message').innerHTML=`<b>${msg}</b><br><br>${winner==='cat'?'گربه: +۱۰ | موش: −۱۵':'موش: +۱۰ | گربه: −۱۵'}<br><button class="primary" onclick="location.reload()">بازگشت به صفحه اصلی</button>`;$('message').classList.remove('hidden');}
+window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});
+window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;keys[e.key]=false});
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+window.addEventListener('resize',()=>{if(renderer&&camera){const c=$('view');camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix();renderer.setSize(c.clientWidth,c.clientHeight,false)}});
+</script>
+</body></html>
